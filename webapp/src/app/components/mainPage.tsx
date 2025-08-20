@@ -10,7 +10,7 @@ export default function MainPage() {
     const [selectedDBEntry, setSelectedDBEntry] = useState<string | null>(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuWidth = 300; //pixels
-    const maxMobileWidth = 700; //pixels (originally 1080)
+    const maxMobileWidth = 1080; //pixels (originally 1080, tested for 700)
     const [isDesktop, setIsDesktop] = useState(window.innerWidth >= maxMobileWidth);
     const { logout, user } = useAuth();
 

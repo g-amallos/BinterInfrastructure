@@ -36,8 +36,8 @@ export default function QRCodesTableScreen() {
                     console.log("Unhandled error");
                 }
             }
-        //fetchQRCodes();
-        setQRCodes(mockQRCodes);
+        fetchQRCodes();
+        //setQRCodes(mockQRCodes);
     }, [])  
 
     const filteredAndSortedQRCodes = qrCodes
