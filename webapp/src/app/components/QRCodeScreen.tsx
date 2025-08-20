@@ -36,7 +36,8 @@ export default function QRCodesTableScreen() {
                     console.log("Unhandled error");
                 }
             }
-        fetchQRCodes();
+        //fetchQRCodes();
+        setQRCodes(mockQRCodes);
     }, [])  
 
     const filteredAndSortedQRCodes = qrCodes
@@ -72,10 +73,10 @@ export default function QRCodesTableScreen() {
 
     const getStatusBadgeColor = (status: QRCodeStatus) => {
         switch (status) {
-            case QRCodeStatus.INACTIVE: return 'bg-gray-100 text-gray-800';
-            case QRCodeStatus.ACTIVE: return 'bg-blue-100 text-blue-800';
-            case QRCodeStatus.COMPLETED: return 'bg-green-100 text-green-800';
-            default: return 'bg-gray-100 text-gray-800';
+            case QRCodeStatus.INACTIVE: return 'bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200';
+            case QRCodeStatus.ACTIVE: return 'bg-blue-200 dark:bg-blue-900 text-blue-800 dark:text-blue-200';
+            case QRCodeStatus.COMPLETED: return 'bg-green-200 dark:bg-green-900 text-green-800 dark:text-green-200';
+            default: return 'bg-gray-300 dark:bg-gray-900 text-gray-800 dark:text-gray-200';
         }
     };
 
@@ -86,77 +87,77 @@ export default function QRCodesTableScreen() {
     const SortIcon = ({ field }: { field: SortField }) => {
         if (sortField !== field) return <ChevronUp className="w-4 h-4 opacity-30" />;
         return sortDirection === 'asc' ?
-            <ChevronUp className="w-4 h-4 text-blue-600" /> :
-            <ChevronDown className="w-4 h-4 text-blue-600" />;
+            <ChevronUp className="w-4 h-4 text-brand" /> :
+            <ChevronDown className="w-4 h-4 text-brand" />;
     };
 
     return (
-        <div className="flex-1 p-6 bg-gray-50">
+        <div className="flex-1 p-6 bg-bg1 transition-all ease-in-out duration-200">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="mb-6">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">QR Codes</h1>
+                    <h1 className="text-3xl font-bold text-fg1 mb-2">QR Codes</h1>
                 </div>
 
                 {/* Stats Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                    <div className="bg-bg2 rounded-lg border border-bg3 dark:shadow-comel shadow-comel-dark p-4">
                         <div className="flex items-center">
                             <div className="flex-shrink-0">
                                 <QrCodeIcon className="h-8 w-8 text-gray-500" />
                             </div>
                             <div className="ml-4">
                                 <p className="text-sm font-medium text-gray-500">Total QR Codes</p>
-                                <p className="text-2xl font-bold text-gray-900">{qrCodes.length}</p>
+                                <p className="text-2xl font-bold text-fg3">{qrCodes.length}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                    <div className="bg-bg2 rounded-lg border border-bg3 dark:shadow-comel shadow-comel-dark p-4">
                         <div className="flex items-center">
                             <div className="flex-shrink-0">
-                                <div className="h-8 w-8 bg-gray-100 rounded-full flex items-center justify-center">
-                                    <div className="h-4 w-4 bg-gray-400 rounded-full"></div>
+                                <div className="h-8 w-8 bg-gray-200 dark:bg-gray-800/70 rounded-full flex items-center justify-center">
+                                    <div className="h-4 w-4 bg-gray-400 dark:bg-gray-500 rounded-full"></div>
                                 </div>
                             </div>
                             <div className="ml-4">
                                 <p className="text-sm font-medium text-gray-500">Inactive</p>
-                                <p className="text-2xl font-bold text-gray-900">{getStatusCount(QRCodeStatus.INACTIVE)}</p>
+                                <p className="text-2xl font-bold text-fg3">{getStatusCount(QRCodeStatus.INACTIVE)}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                    <div className="bg-bg2 rounded-lg border border-bg3 dark:shadow-comel shadow-comel-dark p-4">
                         <div className="flex items-center">
                             <div className="flex-shrink-0">
-                                <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center">
-                                    <div className="h-4 w-4 bg-blue-400 rounded-full"></div>
+                                <div className="h-8 w-8 bg-blue-100 dark:bg-blue-950/70 rounded-full flex items-center justify-center">
+                                    <div className="h-4 w-4 bg-blue-400 dark:bg-blue-400/50 rounded-full"></div>
                                 </div>
                             </div>
                             <div className="ml-4">
                                 <p className="text-sm font-medium text-gray-500">Active</p>
-                                <p className="text-2xl font-bold text-blue-900">{getStatusCount(QRCodeStatus.ACTIVE)}</p>
+                                <p className="text-2xl font-bold text-blue-900 dark:text-blue-100">{getStatusCount(QRCodeStatus.ACTIVE)}</p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                    <div className="bg-bg2 rounded-lg border border-bg3 dark:shadow-comel shadow-comel-dark p-4">
                         <div className="flex items-center">
                             <div className="flex-shrink-0">
-                                <div className="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center">
-                                    <div className="h-4 w-4 bg-green-400 rounded-full"></div>
+                                <div className="h-8 w-8 bg-green-200/70 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+                                    <div className="h-4 w-4 bg-green-400 dark:bg-green-600/80 rounded-full"></div>
                                 </div>
                             </div>
                             <div className="ml-4">
                                 <p className="text-sm font-medium text-gray-500">Completed</p>
-                                <p className="text-2xl font-bold text-green-900">{getStatusCount(QRCodeStatus.COMPLETED)}</p>
+                                <p className="text-2xl font-bold text-green-900 dark:text-green-100">{getStatusCount(QRCodeStatus.COMPLETED)}</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 {/* Controls */}
-                <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-6">
+                <div className="bg-bg2 rounded-lg border border-bg3 dark:shadow-comel shadow-comel-dark p-4 mb-6">
                     <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
                         <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
                             {/* Search */}
@@ -167,7 +168,7 @@ export default function QRCodesTableScreen() {
                                     placeholder="Search QR codes..."
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    className="pl-10 pr-4 py-2 border border-bg3 rounded-md focus:ring-2 focus:ring-brand focus:border-transparent transition-all ease-in-out duration-200"
                                 />
                             </div>
 
@@ -177,7 +178,7 @@ export default function QRCodesTableScreen() {
                                 <select
                                     value={statusFilter}
                                     onChange={(e) => setStatusFilter(e.target.value)}
-                                    className="pl-10 pr-8 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white"
+                                    className="pl-10 pr-8 py-2 border border-bg3 rounded-md focus:ring-2 focus:ring-brand focus:border-transparent appearance-none bg-bg2 transition-all ease-in-out duration-200"
                                 >
                                     <option value="all">All Status</option>
                                     <option value="inactive">Inactive</option>
@@ -188,7 +189,7 @@ export default function QRCodesTableScreen() {
                         </div>
 
                         {/* Generate QR Code Button */}
-                        <button className="flex items-center gap-2 bg-[#840027] text-white px-4 py-2 rounded-md hover:bg-[#6c0020] transition-colors">
+                        <button className="flex items-center gap-2 bg-brand text-white px-4 py-2 rounded-md hover:opacity-80 hover:cursor-pointer transition-all ease-in-out duration-200">
                             <Plus className="w-4 h-4" />
                             Generate QR Code
                         </button>
@@ -197,19 +198,19 @@ export default function QRCodesTableScreen() {
 
                 {/* Results Count */}
                 <div className="mb-4">
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-fg3">
                         Showing {filteredAndSortedQRCodes.length} of {qrCodes.length} QR codes
                     </p>
                 </div>
 
                 {/* Table */}
-                <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <div className="bg-bg1 rounded-lg border border-bg3 overflow-hidden shadow-comel-dark dark:shadow-comel transition-all ease-in-out duration-200">
                     <div className="overflow-x-auto">
                         <table className="w-full">
-                            <thead className="bg-gray-50">
+                            <thead className="bg-bg2">
                                 <tr>
                                     <th
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-bg2hover"
                                         onClick={() => handleSort('id')}
                                     >
                                         <div className="flex items-center gap-1">
@@ -218,7 +219,7 @@ export default function QRCodesTableScreen() {
                                         </div>
                                     </th>
                                     <th
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-bg2hover"
                                         onClick={() => handleSort('code')}
                                     >
                                         <div className="flex items-center gap-1">
@@ -227,7 +228,7 @@ export default function QRCodesTableScreen() {
                                         </div>
                                     </th>
                                     <th
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-bg2hover"
                                         onClick={() => handleSort('status')}
                                     >
                                         <div className="flex items-center gap-1">
@@ -236,7 +237,7 @@ export default function QRCodesTableScreen() {
                                         </div>
                                     </th>
                                     <th
-                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-bg2hover"
                                         onClick={() => handleSort('userId')}
                                     >
                                         <div className="flex items-center gap-1">
@@ -249,19 +250,19 @@ export default function QRCodesTableScreen() {
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="bg-white divide-y divide-gray-200">
+                            <tbody className="bg-bg2 divide-y divide-gray-500">
                                 {filteredAndSortedQRCodes.map((qrCode, index) => (
-                                    <tr key={qrCode.id} className="hover:bg-gray-50">
-                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                    <tr key={qrCode.id} className="hover:bg-bg2hover">
+                                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-fg1">
                                             {qrCode.id}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <div className="flex items-center gap-3">
-                                                <QrCodeIcon className="w-5 h-5 text-gray-400" />
+                                                <QrCodeIcon className="w-5 h-5 text-gray-500" />
                                                 <div>
-                                                    <div className="text-sm font-medium text-gray-900">{qrCode.code}</div>
+                                                    <div className="text-sm font-medium text-gray-500">{qrCode.code}</div>
                                                     {selectedCode === qrCode.code && (
-                                                        <div className="mt-2 p-2 bg-gray-100 rounded text-xs font-mono break-all">
+                                                        <div className="mt-2 p-2 bg-bg2 rounded text-xs font-mono break-all">
                                                             {qrCode.code}
                                                         </div>
                                                     )}
@@ -275,18 +276,18 @@ export default function QRCodesTableScreen() {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                             {qrCode.userId || (
-                                                <span className="text-gray-400 italic">Not assigned</span>
+                                                <span className="text-gray-500 italic">Not assigned</span>
                                             )}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                             <div className="flex items-center justify-end gap-2">
-                                                <button className="text-gray-600 hover:text-gray-900 p-1 rounded hover:bg-gray-50">
+                                                <button className="text-gray-600 dark:text-gray-400 hover:text-gray-900 hover:dark:text-gray-100 p-1 rounded hover:bg-gray-300/80 hover:dark:bg-gray-800 hover:cursor-pointer transition-all ease-in-out duration-200">
                                                     <Eye className="w-4 h-4" />
                                                 </button>
-                                                <button className="text-indigo-600 hover:text-indigo-900 p-1 rounded hover:bg-indigo-50">
+                                                <button className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-100 hover:cursor-pointer p-1 rounded hover:bg-indigo-200/50 dark:hover:bg-indigo-800/50 transition-all ease-in-out duration-200">
                                                     <Edit className="w-4 h-4" />
                                                 </button>
-                                                <button className="text-red-600 hover:text-red-900 p-1 rounded hover:bg-red-50">
+                                                <button className="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-100 hover:cursor-pointer p-1 rounded hover:bg-red-200/50 dark:hover:bg-red-800/50 transition-all ease-in-out duration-200">
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>
                                             </div>

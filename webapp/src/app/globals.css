@@ -3,6 +3,25 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --brand-color: #840027;
+  --background1: #f3f4f6;
+  --foreground1: #1f2937;
+  --background2: #f5f5f5;
+  --background2hover: #ebebeb;
+  --foreground2: #000000;
+  --background3: #d1d5db;
+  --foreground3: #374151;
+
+}
+
+@theme {
+  --shadow-login: 0 0 35px oklch(96.7% 0.003 264.542 /0.2);
+  --shadow-login-dark: 0 0 35px oklch(21% 0.034 264.665 /0.2);
+
+  /* comel --> common element */
+  --shadow-comel: 0 0 10px oklch(96.7% 0.003 264.542 /0.1);
+  --shadow-comel-dark: 0 0 10px oklch(21% 0.034 264.665 /0.1);
 }
 
 @theme inline {
@@ -10,12 +29,33 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand: var(--brand-color);
+  --color-bg1: var(--background1);
+  --color-fg1: var(--foreground1);
+  --color-bg2: var(--background2);
+  --color-bg2hover: var(--background2hover);
+  --color-fg2: var(--foreground2);
+  --color-bg3: var(--background3);
+  --color-fg3: var(--foreground3);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #141414;
     --foreground: #ededed;
+
+    --brand-color: #c41b46;
+    --background1: #101828;
+    --foreground1: #e5e7eb;
+    --background2: #14191e;
+    --background2hover: #1b2025;
+    --foreground2: #ffffff;
+    --background3: #374151;
+    --foreground3: #d1d5db;
   }
 }
 
